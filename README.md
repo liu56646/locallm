@@ -175,6 +175,37 @@ llmboot service list
 llmboot service uninstall qwen2.5-7b-instruct
 ```
 
+## 内置模型库
+
+llmboot 内置 **36 个**主流开源 GGUF 模型，覆盖以下系列：
+
+| 系列 | 模型示例 |
+| --- | --- |
+| **Qwen 2.5 / 2.5-Coder / Qwen 3** | `qwen2.5-1.5b/3b/7b/14b/32b/72b-instruct`、`qwen2.5-coder-3b/7b/14b-instruct`、`qwen3-1.7b/4b/8b/32b` |
+| **Llama 3.x** | `llama-3.1-8b/70b-instruct`、`llama-3.2-1b/3b-instruct`、`llama-3.3-70b-instruct` |
+| **DeepSeek** | `deepseek-llm-7b-chat`、`deepseek-coder-6.7b-instruct`、`deepseek-coder-v2-lite-instruct`、`deepseek-r1-distill-qwen-7b/llama-8b` |
+| **Mistral / Mixtral** | `mistral-7b-instruct`、`mistral-nemo-12b-instruct`、`mixtral-8x7b-instruct` |
+| **Gemma 2** | `gemma-2-2b/9b-instruct` |
+| **Phi-3** | `phi-3-mini-4k-instruct`、`phi-3-medium-4k-instruct` |
+| **Yi 1.5** | `yi-1.5-6b/9b-chat` |
+| **Baichuan 2** | `baichuan2-7b-chat` |
+| **CodeLlama** | `codellama-7b-instruct` |
+| **GLM-4 / InternLM 2.5** | `glm-4-9b-chat`、`internlm2.5-7b-chat` |
+
+每个模型都同时映射了 **HuggingFace** 与 **ModelScope** 两个下载源，国内使用 ModelScope 速度更快。
+
+```bash
+# 查看当前所有支持的模型名
+python -c "from llmboot.core.model_manager import KNOWN_MODELS; print('\n'.join(sorted(KNOWN_MODELS.keys())))"
+
+# 下载示例
+llmboot download qwen2.5-7b-instruct:q4_k_m
+llmboot download llama-3.1-8b-instruct:q4_k_m
+llmboot download deepseek-r1-distill-qwen-7b:q4_k_m
+```
+
+> 如果你要的模型不在内置列表里，可以编辑 `llmboot/core/model_manager.py` 的 `KNOWN_MODELS` 字典添加；或先用 `llmboot search <关键词>` 在 ModelScope/HuggingFace 上搜索获得仓库地址后手动添加。
+
 ---
 
 ## OpenAI 兼容 API

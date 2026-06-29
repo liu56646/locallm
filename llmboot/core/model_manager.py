@@ -44,6 +44,7 @@ QUANT_SUFFIX: dict[str, str] = {
 # sources 内每个源对应一个独立的 repo，便于按用户传入 --source 切换。
 # 默认国内优先 ModelScope（与 HF 仓库名一致，ModelScope 会镜像同名仓库）。
 KNOWN_MODELS: dict[str, dict] = {
+    # ============ Qwen 2.5 系列（阿里通义）============
     "qwen2.5-7b-instruct": {
         "filename_template": "qwen2.5-7b-instruct-{quant}.gguf",
         "sources": {
@@ -63,6 +64,248 @@ KNOWN_MODELS: dict[str, dict] = {
         "sources": {
             "huggingface": {"repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF"},
             "modelscope": {"repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF"},
+        },
+    },
+    "qwen2.5-14b-instruct": {
+        "filename_template": "qwen2.5-14b-instruct-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "Qwen/Qwen2.5-14B-Instruct-GGUF"},
+            "modelscope": {"repo": "Qwen/Qwen2.5-14B-Instruct-GGUF"},
+        },
+    },
+    "qwen2.5-32b-instruct": {
+        "filename_template": "qwen2.5-32b-instruct-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "Qwen/Qwen2.5-32B-Instruct-GGUF"},
+            "modelscope": {"repo": "Qwen/Qwen2.5-32B-Instruct-GGUF"},
+        },
+    },
+    "qwen2.5-72b-instruct": {
+        "filename_template": "qwen2.5-72b-instruct-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "Qwen/Qwen2.5-72B-Instruct-GGUF"},
+            "modelscope": {"repo": "Qwen/Qwen2.5-72B-Instruct-GGUF"},
+        },
+    },
+    # Qwen 2.5 Coder（代码专用）
+    "qwen2.5-coder-7b-instruct": {
+        "filename_template": "qwen2.5-coder-7b-instruct-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF"},
+            "modelscope": {"repo": "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF"},
+        },
+    },
+    "qwen2.5-coder-3b-instruct": {
+        "filename_template": "qwen2.5-coder-3b-instruct-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "Qwen/Qwen2.5-Coder-3B-Instruct-GGUF"},
+            "modelscope": {"repo": "Qwen/Qwen2.5-Coder-3B-Instruct-GGUF"},
+        },
+    },
+    "qwen2.5-coder-14b-instruct": {
+        "filename_template": "qwen2.5-coder-14b-instruct-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "Qwen/Qwen2.5-Coder-14B-Instruct-GGUF"},
+            "modelscope": {"repo": "Qwen/Qwen2.5-Coder-14B-Instruct-GGUF"},
+        },
+    },
+    # Qwen 3（最新代）
+    "qwen3-8b": {
+        "filename_template": "Qwen3-8B-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "Qwen/Qwen3-8B-GGUF"},
+            "modelscope": {"repo": "Qwen/Qwen3-8B-GGUF"},
+        },
+    },
+    "qwen3-4b": {
+        "filename_template": "Qwen3-4B-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "Qwen/Qwen3-4B-GGUF"},
+            "modelscope": {"repo": "Qwen/Qwen3-4B-GGUF"},
+        },
+    },
+    "qwen3-1.7b": {
+        "filename_template": "Qwen3-1.7B-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "Qwen/Qwen3-1.7B-GGUF"},
+            "modelscope": {"repo": "Qwen/Qwen3-1.7B-GGUF"},
+        },
+    },
+    "qwen3-32b": {
+        "filename_template": "Qwen3-32B-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "Qwen/Qwen3-32B-GGUF"},
+            "modelscope": {"repo": "Qwen/Qwen3-32B-GGUF"},
+        },
+    },
+    # ============ Llama 3.x 系列（Meta）============
+    "llama-3.1-8b-instruct": {
+        "filename_template": "Meta-Llama-3.1-8B-Instruct-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "meta-llama/Llama-3.1-8B-Instruct-GGUF"},
+            "modelscope": {"repo": "LLM-Research/Meta-Llama-3.1-8B-Instruct-GGUF"},
+        },
+    },
+    "llama-3.1-70b-instruct": {
+        "filename_template": "Meta-Llama-3.1-70B-Instruct-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "meta-llama/Llama-3.1-70B-Instruct-GGUF"},
+            "modelscope": {"repo": "LLM-Research/Meta-Llama-3.1-70B-Instruct-GGUF"},
+        },
+    },
+    "llama-3.2-1b-instruct": {
+        "filename_template": "Llama-3.2-1B-Instruct-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "meta-llama/Llama-3.2-1B-Instruct-GGUF"},
+            "modelscope": {"repo": "LLM-Research/Llama-3.2-1B-Instruct-GGUF"},
+        },
+    },
+    "llama-3.2-3b-instruct": {
+        "filename_template": "Llama-3.2-3B-Instruct-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "meta-llama/Llama-3.2-3B-Instruct-GGUF"},
+            "modelscope": {"repo": "LLM-Research/Llama-3.2-3B-Instruct-GGUF"},
+        },
+    },
+    "llama-3.3-70b-instruct": {
+        "filename_template": "Llama-3.3-70B-Instruct-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "meta-llama/Llama-3.3-70B-Instruct-GGUF"},
+            "modelscope": {"repo": "LLM-Research/Llama-3.3-70B-Instruct-GGUF"},
+        },
+    },
+    # ============ DeepSeek 系列 ============
+    "deepseek-llm-7b-chat": {
+        "filename_template": "deepseek-llm-7b-chat.{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "TheBloke/deepseek-llm-7B-chat-GGUF"},
+            "modelscope": {"repo": "deepseek-ai/deepseek-llm-7b-chat-GGUF"},
+        },
+    },
+    "deepseek-coder-6.7b-instruct": {
+        "filename_template": "deepseek-coder-6.7b-instruct.{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "TheBloke/deepseek-coder-6.7B-instruct-GGUF"},
+            "modelscope": {"repo": "deepseek-ai/deepseek-coder-6.7b-instruct-GGUF"},
+        },
+    },
+    "deepseek-coder-v2-lite-instruct": {
+        "filename_template": "DeepSeek-Coder-V2-Lite-Instruct-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "TheBloke/DeepSeek-Coder-V2-Lite-Instruct-GGUF"},
+            "modelscope": {"repo": "deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct-GGUF"},
+        },
+    },
+    "deepseek-r1-distill-qwen-7b": {
+        "filename_template": "DeepSeek-R1-Distill-Qwen-7B-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B-GGUF"},
+            "modelscope": {"repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B-GGUF"},
+        },
+    },
+    "deepseek-r1-distill-llama-8b": {
+        "filename_template": "DeepSeek-R1-Distill-Llama-8B-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B-GGUF"},
+            "modelscope": {"repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B-GGUF"},
+        },
+    },
+    # ============ Yi 系列（零一万物）============
+    "yi-1.5-9b-chat": {
+        "filename_template": "Yi-1.5-9B-Chat-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "TheBloke/Yi-1.5-9B-Chat-GGUF"},
+            "modelscope": {"repo": "01ai/Yi-1.5-9B-Chat-GGUF"},
+        },
+    },
+    "yi-1.5-6b-chat": {
+        "filename_template": "Yi-1.5-6B-Chat-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "TheBloke/Yi-1.5-6B-Chat-GGUF"},
+            "modelscope": {"repo": "01ai/Yi-1.5-6B-Chat-GGUF"},
+        },
+    },
+    # ============ Baichuan 系列（百川）============
+    "baichuan2-7b-chat": {
+        "filename_template": "Baichuan2-7B-Chat-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "TheBloke/Baichuan2-7B-Chat-GGUF"},
+            "modelscope": {"repo": "baichuan-inc/Baichuan2-7B-Chat-GGUF"},
+        },
+    },
+    # ============ Mistral / Mixtral 系列 ============
+    "mistral-7b-instruct": {
+        "filename_template": "mistral-7b-instruct-v0.2.{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "TheBloke/Mistral-7B-Instruct-v0.2-GGUF"},
+            "modelscope": {"repo": "AI-ModelScope/Mistral-7B-Instruct-v0.2-GGUF"},
+        },
+    },
+    "mistral-nemo-12b-instruct": {
+        "filename_template": "Mistral-Nemo-Instruct-2407-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "mistralai/Mistral-Nemo-Instruct-2407-GGUF"},
+            "modelscope": {"repo": "AI-ModelScope/Mistral-Nemo-Instruct-2407-GGUF"},
+        },
+    },
+    "mixtral-8x7b-instruct": {
+        "filename_template": "mixtral-8x7b-instruct-v0.1.{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "TheBloke/Mixtral-8x7B-Instruct-v0.1-GGUF"},
+            "modelscope": {"repo": "AI-ModelScope/Mixtral-8x7B-Instruct-v0.1-GGUF"},
+        },
+    },
+    # ============ Gemma 系列（Google）============
+    "gemma-2-9b-instruct": {
+        "filename_template": "gemma-2-9b-it-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "google/gemma-2-9b-it-GGUF"},
+            "modelscope": {"repo": "google/gemma-2-9b-it-GGUF"},
+        },
+    },
+    "gemma-2-2b-instruct": {
+        "filename_template": "gemma-2-2b-it-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "google/gemma-2-2b-it-GGUF"},
+            "modelscope": {"repo": "google/gemma-2-2b-it-GGUF"},
+        },
+    },
+    # ============ Phi 系列（Microsoft）============
+    "phi-3-mini-4k-instruct": {
+        "filename_template": "Phi-3-mini-4k-instruct-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "microsoft/Phi-3-mini-4k-instruct-gguf"},
+            "modelscope": {"repo": "LLM-Research/Phi-3-mini-4k-instruct-gguf"},
+        },
+    },
+    "phi-3-medium-4k-instruct": {
+        "filename_template": "Phi-3-medium-4k-instruct-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "microsoft/Phi-3-medium-4k-instruct-gguf"},
+            "modelscope": {"repo": "LLM-Research/Phi-3-medium-4k-instruct-gguf"},
+        },
+    },
+    # ============ CodeLlama（代码专用）============
+    "codellama-7b-instruct": {
+        "filename_template": "codellama-7b-instruct.{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "TheBloke/CodeLlama-7B-Instruct-GGUF"},
+            "modelscope": {"repo": "codellama/CodeLlama-7B-Instruct-GGUF"},
+        },
+    },
+    # ============ Chinese 指令模型 ============
+    "glm-4-9b-chat": {
+        "filename_template": "glm-4-9b-chat-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "TheBloke/glm-4-9b-chat-GGUF"},
+            "modelscope": {"repo": "ZhipuAI/glm-4-9b-chat-GGUF"},
+        },
+    },
+    "internlm2.5-7b-chat": {
+        "filename_template": "internlm2_5-7b-chat-{quant}.gguf",
+        "sources": {
+            "huggingface": {"repo": "TheBloke/internlm2_5-7b-chat-GGUF"},
+            "modelscope": {"repo": "Shanghai_AI_Laboratory/internlm2_5-7b-chat-GGUF"},
         },
     },
 }
